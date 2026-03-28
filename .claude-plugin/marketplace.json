@@ -1,0 +1,42 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "csharp-roslyn-marketplace",
+  "description": "Microsoft Roslyn-based C# Language Server plugin for Claude Code",
+  "owner": {
+    "name": "Community"
+  },
+  "plugins": [
+    {
+      "name": "csharp-roslyn-lsp",
+      "version": "1.0.0",
+      "source": "./plugins/csharp-roslyn-lsp",
+      "description": "C# language server using Microsoft's official roslyn-language-server. The same LSP engine that powers VS Code's C# extension.",
+      "category": "development",
+      "author": {
+        "name": "Community"
+      },
+      "tags": ["csharp", "dotnet", "roslyn", "lsp"],
+      "strict": false,
+      "lspServers": {
+        "roslyn-ls": {
+          "command": "roslyn-language-server",
+          "args": [
+            "--stdio",
+            "--autoLoadProjects",
+            "--logLevel",
+            "Warning"
+          ],
+          "transport": "stdio",
+          "extensionToLanguage": {
+            ".cs": "csharp",
+            ".csx": "csharp",
+            ".cshtml": "csharp"
+          },
+          "initializationOptions": {},
+          "settings": {},
+          "startupTimeout": 120000
+        }
+      }
+    }
+  ]
+}

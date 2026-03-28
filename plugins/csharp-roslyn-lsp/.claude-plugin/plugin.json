@@ -1,0 +1,11 @@
+{
+  "name": "csharp-roslyn-lsp",
+  "description": "C# language server using Microsoft's official roslyn-language-server.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": {
+    "name": "Community"
+  },
+  "keywords": ["csharp", "dotnet", "roslyn", "lsp"],
+  "lspServers": "./.lsp.json"
+}
